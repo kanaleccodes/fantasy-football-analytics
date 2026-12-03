@@ -3,8 +3,11 @@
 # ==========================
 # 1. IMPORTS
 # ==========================
+from google.cloud import bigquery
 import pandas as pd
 import nflreadpy as nfl
+client = bigquery.Client(project="fantasy-football-514515")
+print(client.project)
 
 # ==========================
 # 2. DATA RETRIEVAL
@@ -48,6 +51,42 @@ fantasy_data = fantasy_data[[
     "fantasy_points",
     "fantasy_points_ppr"
 ]]
+
+#players table for database
+players_data = fantasy_data[
+    ["player_id", "player_display_name", "position"]
+].drop_duplicates(subset=["player_id"])
+
+#players_game_stats table
+player_game_stats_data = fantasy_data.drop(
+    columns=["player_display_name", "position"]
+)
+
+#upload toBig querery
+job_config = bigquery.LoadJobConfig(
+    write_disposition="WRITE_TRUNCATE"
+)
+players_table_id = "fantasy-football-514515.nfl_analytics.players"
+
+job = client.load_table_from_dataframe(
+    players_data,
+    players_table_id,
+    job_config=job_config
+)
+
+job.result()
+
+stats_table_id = "fantasy-football-514515.nfl_analytics.player_game_stats"
+
+job = client.load_table_from_dataframe(
+    player_game_stats_data,
+    stats_table_id,
+    job_config=job_config
+)
+
+job.result()
+
+
 
 # ==========================
 # 4. PLAYER METRICS
@@ -161,6 +200,8 @@ test = fantasy_data[
 print("Total records:", test.shape[0])
 print("Unique games:", test["game_id"].nunique())
 
+#check for duplicate rows
+print(fantasy_data.duplicated(subset=["player_id", "game_id"]).sum())
 
 # ==========================
 # 7. EXPORT
