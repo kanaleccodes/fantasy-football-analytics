@@ -1,4 +1,4 @@
--- Calculate weekly performance metrics and rolling 3 game scoring averages
+-- Calculate weekly performance metrics,stats and rolling 3 game scoring averages
 -- for each player during the 2025 regular season.
 --Order by DESC
 
