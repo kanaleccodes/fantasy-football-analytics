@@ -3,6 +3,7 @@
 --Order by DESC
 
 SELECT 
+  p.player_id,
   p.player_display_name,
   p.position,
   ps.week,

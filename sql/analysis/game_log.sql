@@ -3,9 +3,12 @@
 --Order by DESC
 
 SELECT 
+  p.player_id,
   p.player_display_name,
   p.position,
   ps.week,
+  ps.team,
+  ps.opponent_team,
   ROUND(ps.fantasy_points_ppr,2) as points_ppr,
   ROUND(ps.fantasy_points,2) as points_standard,
   RANK() OVER (
