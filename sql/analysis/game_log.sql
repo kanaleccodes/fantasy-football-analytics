@@ -9,7 +9,7 @@
 -- Intended for weekly player analysis and game log visualizations
 -- in the Tableau dashboard.
 
-ITH weeks AS (
+WITH weeks AS (
   SELECT week
   FROM UNNEST(GENERATE_ARRAY(1, 18)) AS week
 ),
