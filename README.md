@@ -2,11 +2,20 @@
 
 An interactive fantasy football analytics project built with Python, Google BigQuery, SQL, and Tableau. The project collects NFL player statistics, processes and analyzes player performance, and presents the results through interactive dashboards.
 
+## Live Dashboard
+
+Explore the interactive dashboards on Tableau Public:
+
+[View Fantasy Football Analytics](https://public.tableau.com/app/profile/jack.kanalec/viz/fantasyfootball_17969265101640/FantasyFootballAnalytics)
+
+Use the button in bottom right corner to switch dashboards.
+
 ## Project Overview
 
 This project analyzes NFL player performance throughout the regular season, focusing on fantasy football production, weekly performance, consistency, and volatility.
 
 Python and nflreadpy retrieve NFL player statistics. Pandas processes the data, which is stored in Google BigQuery. SQL queries and views generate the metrics used in the Tableau dashboards.
+
 
 ## Technologies Used
 
